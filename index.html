@@ -495,5 +495,9 @@ function showDone(d) {
   });
 }
 </script>
+<!-- elbvelt-apply-backend -->
+<script>
+(function(){var ENDPOINT='https://script.google.com/macros/s/AKfycbxqWaBVKyHoad1ata4xwze6PdUnRqB2BhZT5sT6Qm6u-3Ue7XOz-8mjm2O7usdxMUSB/exec';document.addEventListener('submit',function(ev){var f=ev.target;if(!f||f.tagName!=='FORM')return;ev.preventDefault();ev.stopPropagation();var seen={},vals=[];f.querySelectorAll('input,textarea,select').forEach(function(el){if(el.type==='submit'||el.type==='button'||el.type==='hidden')return;var k=el.name||el.id||el.placeholder||('field'+vals.length);if(seen[k])return;seen[k]=1;if(el.type==='radio'||el.type==='checkbox'){var c=f.querySelector('input[name="'+el.name+'"]:checked');vals.push(c?c.value:'');}else{vals.push(el.value||'');}});var keys=['name','email','phone','location','why','want','goals','pc','money'];var data={status:'New'};keys.forEach(function(k,i){data[k]=vals[i]||'';});var btn=f.querySelector('button[type=submit],button');var old=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Sending...';}fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(){if(btn){btn.disabled=false;btn.textContent='Application sent';}f.reset();alert('Thank you! Your application has been sent.');}).catch(function(){if(btn){btn.disabled=false;btn.textContent=old;}var body=keys.map(function(k){return k+': '+data[k];}).join('\n');window.location.href='mailto:elbvelt@gmail.com?subject='+encodeURIComponent('Elbvelt Application - '+data.name)+'&body='+encodeURIComponent(body);});},true);})();
+</script>
 </body>
 </html>
